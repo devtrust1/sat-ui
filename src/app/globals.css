@@ -1,0 +1,683 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Custom Brand Colors */
+  --color-brand-primary: #00b8b8;
+  --color-brand-teal: #00b8b8;
+  --color-brand-cyan: #06b6d4;
+
+  /* Background Colors */
+  --color-background: #fafafa;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  /* UI Colors */
+  --color-primary: #00b8b8;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #1e293b;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-accent: #f1f5f9;
+  --color-accent-foreground: #1e293b;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+
+  /* Borders & Inputs */
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #00b8b8;
+
+  /* Radius */
+  --radius: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-title: 2.25rem;
+  --font-size-heading: 1.25rem;
+}
+
+/* Dark mode theme colors - applied when .dark class is present OR system prefers dark */
+.dark,
+.dark * {
+  --color-background: #111827;
+  --color-foreground: #f3f4f6;
+  --color-card: #1f2937;
+  --color-card-foreground: #f3f4f6;
+  --color-popover: #1f2937;
+  --color-popover-foreground: #f3f4f6;
+  --color-primary: #00b8b8;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #374151;
+  --color-secondary-foreground: #f3f4f6;
+  --color-muted: #4b5563;
+  --color-muted-foreground: #9ca3af;
+  --color-accent: #374151;
+  --color-accent-foreground: #f3f4f6;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #374151;
+  --color-input: #374151;
+  --color-ring: #00b8b8;
+}
+
+/* Apply dark theme colors when system preference is dark (but not when light theme is manually selected) */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light),
+  :root:not(.light) * {
+    --color-background: #111827;
+    --color-foreground: #f3f4f6;
+    --color-card: #1f2937;
+    --color-card-foreground: #f3f4f6;
+    --color-popover: #1f2937;
+    --color-popover-foreground: #f3f4f6;
+    --color-primary: #00b8b8;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #374151;
+    --color-secondary-foreground: #f3f4f6;
+    --color-muted: #4b5563;
+    --color-muted-foreground: #9ca3af;
+    --color-accent: #374151;
+    --color-accent-foreground: #f3f4f6;
+    --color-destructive: #ef4444;
+    --color-destructive-foreground: #ffffff;
+    --color-border: #374151;
+    --color-input: #374151;
+    --color-ring: #00b8b8;
+  }
+}
+
+html {
+  transition: background-color 0.3s ease;
+}
+
+html.dark {
+  background-color: #111827;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #fafafa;
+  color: var(--color-foreground);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+/* Ensure all root elements respect dark mode */
+html.dark #__next,
+html.dark main {
+  background-color: #111827;
+}
+
+/* Message highlight animation */
+@keyframes messageHighlight {
+  0% {
+    background-color: rgba(59, 130, 246, 0.15);
+  }
+  50% {
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.message-highlight {
+  animation: messageHighlight 2s ease-out;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
+/* Better word breaking for long messages */
+.word-break {
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Custom scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.8);
+}
+
+/* Smooth animations */
+.message-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Whiteboard content styling */
+.whiteboard-content {
+  /* Media (images and videos) */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  video {
+    max-height: 300px;
+  }
+
+  /* Lists */
+  ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  li {
+    margin: 0.25rem 0;
+  }
+
+  /* Blockquotes */
+  blockquote {
+    border-left: 4px solid rgba(255, 255, 255, 0.3);
+    padding-left: 1rem;
+    margin: 0.5rem 0;
+    font-style: italic;
+    opacity: 0.9;
+  }
+
+  /* Links */
+  a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+  }
+
+  a:hover {
+    text-decoration-color: rgba(255, 255, 255, 1);
+    opacity: 1;
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    display: block;
+  }
+
+  /* Videos */
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    display: block;
+  }
+
+  /* Audio */
+  audio {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  /* Horizontal rule */
+  hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 0.75rem 0;
+  }
+
+  /* Text formatting */
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  u {
+    text-decoration: underline;
+  }
+
+  s,
+  strike,
+  del {
+    text-decoration: line-through;
+  }
+
+  sub {
+    vertical-align: sub;
+    font-size: 0.75em;
+  }
+
+  sup {
+    vertical-align: super;
+    font-size: 0.75em;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+  }
+  h4,
+  h5,
+  h6 {
+    font-size: 1rem;
+  }
+
+  /* Paragraphs */
+  p {
+    margin: 0.5rem 0;
+  }
+
+  /* Remove top margin from first element */
+  > *:first-child {
+    margin-top: 0;
+  }
+
+  /* Remove bottom margin from last element */
+  > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Dark mode adjustments for whiteboard content in bot messages */
+.dark .whiteboard-content {
+  blockquote {
+    border-left-color: rgba(156, 163, 175, 0.5);
+  }
+
+  a {
+    color: #60a5fa;
+    text-decoration-color: rgba(96, 165, 250, 0.5);
+  }
+
+  a:hover {
+    text-decoration-color: #60a5fa;
+  }
+
+  hr {
+    border-top-color: rgba(156, 163, 175, 0.3);
+  }
+}
+
+/* Whiteboard editor styling */
+.whiteboard-editor {
+  /* Lists */
+  ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  li {
+    margin: 0.25rem 0;
+  }
+
+  /* Blockquotes */
+  blockquote {
+    border-left: 4px solid #00b8b8;
+    padding-left: 1rem;
+    margin: 0.5rem 0;
+    font-style: italic;
+    opacity: 0.9;
+  }
+
+  /* Links */
+  a {
+    color: #0284c7;
+    text-decoration: underline;
+    text-decoration-color: rgba(2, 132, 199, 0.5);
+    transition: all 0.2s ease;
+  }
+
+  a:hover {
+    text-decoration-color: #0284c7;
+    opacity: 1;
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    display: block;
+    cursor: default;
+  }
+
+  /* Videos */
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    display: block;
+    cursor: default;
+  }
+
+  /* Audio */
+  audio {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  /* Horizontal rule */
+  hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 0.75rem 0;
+  }
+
+  /* Text formatting */
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  u {
+    text-decoration: underline;
+  }
+
+  s,
+  strike,
+  del {
+    text-decoration: line-through;
+  }
+
+  sub {
+    vertical-align: sub;
+    font-size: 0.75em;
+  }
+
+  sup {
+    vertical-align: super;
+    font-size: 0.75em;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+  }
+  h4,
+  h5,
+  h6 {
+    font-size: 1rem;
+  }
+
+  /* Paragraphs */
+  p {
+    margin: 0.5rem 0;
+    min-height: 1.2em;
+  }
+
+  /* Empty paragraph placeholder */
+  p:empty::before {
+    content: '\200B'; /* Zero-width space to maintain height */
+  }
+}
+
+/* Dark mode adjustments for whiteboard editor */
+.dark .whiteboard-editor {
+  blockquote {
+    border-left-color: #00b8b8;
+  }
+
+  a {
+    color: #38bdf8;
+    text-decoration-color: rgba(56, 189, 248, 0.5);
+  }
+
+  a:hover {
+    text-decoration-color: #38bdf8;
+  }
+
+  hr {
+    border-top-color: #374151;
+  }
+}
+
+/* Markdown content styling */
+.markdown-content {
+  line-height: 0.7;
+}
+
+.markdown-content p {
+  margin-bottom: 0rem;
+  line-height: 1.3;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content ol,
+.markdown-content ul {
+  margin: 0;
+  padding-left: 0;
+  line-height: '10px';
+}
+
+.markdown-content li {
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+.markdown-content code {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.dark .markdown-content code {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.markdown-content pre {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.dark .markdown-content pre {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+}
+
+.markdown-content em {
+  font-style: italic;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-content h1 {
+  font-size: 1.5rem;
+}
+
+.markdown-content h2 {
+  font-size: 1.25rem;
+}
+
+.markdown-content h3 {
+  font-size: 1.125rem;
+}
+
+/* Math equation styling */
+.markdown-content .katex {
+  font-size: 1.1em;
+}
+
+.markdown-content .katex-display {
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Ensure math doesn't break layout */
+.markdown-content .katex-display > .katex {
+  text-align: left;
+}
+
+/* Dark mode math adjustments */
+.dark .markdown-content .katex {
+  color: inherit;
+}
+
+/* User message math styling (for gradient backgrounds) */
+.message-bubble .prose-p\:text-white .katex {
+  color: white !important;
+}
+
+.message-bubble .prose-p\:text-white p {
+  color: white;
+}
+
+/* Whiteboard sketch display in chat */
+.whiteboard-text-content {
+  margin-top: 0.5rem;
+}
+
+.whiteboard-text-content p {
+  margin: 0;
+}
+
+/* Whiteboard image hover effect */
+.message-bubble img[alt='Whiteboard sketch'] {
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.message-bubble img[alt='Whiteboard sketch']:hover {
+  transform: scale(1.02);
+}
+/* Add to your global CSS or component styles */
+.textarea-proper-spacing {
+  white-space: pre-wrap; /* Preserves line breaks and spaces */
+  word-wrap: break-word; /* Prevents overflow */
+  overflow-wrap: break-word; /* Modern browsers */
+}
+
+.placeholder-top-aligned::placeholder {
+  vertical-align: top;
+  line-height: 24px;
+}
